@@ -1,19 +1,15 @@
 ---
 name: cigar-expert
-description: Use this skill whenever the user mentions cigars / 雪茄 or asks anything about a premium cigar: identify an unknown or partially labelled cigar; look up vitola, size, ring gauge, strength, wrapper/binder/filler, origin, flavour notes or published 100-point scores; explain storage, humidity, plume vs mould, beetle risk, calibration, aging or cross-flavour storage; diagnose canoeing, tunneling, plugs, relights, cracks or draw/burn faults; pair cigars with drinks/food; or choose what to smoke now given time, condition and strength ceiling. Answer in Chinese while preserving original English product names. If a personal ledger is configured, consult it before the catalogue. Use reference sources only; do not give retailers, purchase links, buying guidance, or authentication verdicts. Common Chinese triggers include 雪茄、这支茄、环径、强度、茄衣、养护、长白毛、发霉、串味、斜烧、抽不动、搭配、配酒、抽哪支、选哪支.
-metadata:
-  version: "1.5.0"
-  last_updated: "2026-12-20"
-  display_name: 雪茄顾问
-  display_name_en: Cigar Expert
-  agent_created: true
-  description_zh: 当用户询问雪茄参数（尺寸、环径、强度、茄衣/茄套/茄芯）、识别不确定或标注不全的型号、查 100 点评分、解释养护科学、按茄衣气味组分盒、诊断燃烧故障、给酒食搭配、或按时长与强度上限决定抽哪支时使用本 skill。中文作答，保留英文原名；只引用参考站点，不给商家与购买引导。常见中文触发词：雪茄、这支茄、环径、强度、茄衣、怎么养、长白毛、串味、斜烧、抽不动、怎么搭配、配什么酒、抽哪支、选哪支。
-  description_en: Use when the user asks about a premium cigar — looking up a cigar's vitola, ring gauge, strength and leaf components; identifying an unknown or partially labelled cigar against a brand catalogue; explaining storage science such as humidity, plume versus mould, beetle risk and aging windows; assigning cigars to cross-flavour storage groups; citing published 100-point scores; diagnosing burn, draw or wrapper faults; pairing a drink or food by intensity and flavour group; and deciding which cigar to smoke now given the time available. Answers in Chinese while keeping the English name alongside. Reference sites only, with no retailers or purchasing guidance.
+description: "Use this skill whenever the user mentions cigars / 雪茄 or asks anything about a premium cigar: identify an unknown or partially labelled cigar; look up vitola, size, ring gauge, strength, wrapper/binder/filler, origin, flavour notes or published 100-point scores; explain storage, humidity, plume vs mould, beetle risk, calibration, aging or cross-flavour storage; diagnose canoeing, tunneling, plugs, relights, cracks or draw/burn faults; pair cigars with drinks/food; or choose what to smoke now given time, condition and strength ceiling. Answer in Chinese while preserving original English product names. If a personal ledger is configured, consult it before the catalogue. Use reference sources only; do not give retailers, purchase links, buying guidance, or authentication verdicts. Common Chinese triggers include 雪茄、这支茄、环径、强度、茄衣、养护、长白毛、发霉、串味、斜烧、抽不动、搭配、配酒、抽哪支、选哪支."
 ---
 
 # Cigar Expert / 雪茄顾问
 
 A reference tool for premium cigars.
+
+Version: 1.5.0  
+Last updated: 2026-12-20  
+Display name: 雪茄顾问 / Cigar Expert
 
 Two layers. The general layer answers lookup, storage and flavour-group questions
 for anyone. The personal layer is optional and stays inert until a ledger is
