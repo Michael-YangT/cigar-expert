@@ -9,6 +9,7 @@ No network, no third-party dependencies.
 """
 
 import json
+import shutil
 import subprocess
 import sys
 import unittest
@@ -16,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
+PYTHON = sys.executable if Path(sys.executable).exists() else (shutil.which("python") or shutil.which("python3") or sys.executable)
 
 sys.path.insert(0, str(SCRIPTS))
 import pair  # noqa: E402  (import after path insert)
@@ -102,7 +104,7 @@ class TestPairUnit(unittest.TestCase):
 class TestPairCli(unittest.TestCase):
     def run_pair(self, *args):
         return subprocess.run(
-            [sys.executable, str(SCRIPTS / "pair.py"), *args],
+            [PYTHON, str(SCRIPTS / "pair.py"), *args],
             capture_output=True, text=True,
         )
 

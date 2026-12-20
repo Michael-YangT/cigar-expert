@@ -16,8 +16,10 @@ working; only catalogue lookup needs the index. Reporting a missing index as
 "this cigar does not exist" is the failure this script exists to prevent.
 
 Usage:
-    python3 scripts/check_environment.py
-    python3 scripts/check_environment.py --online     # also probe the five sites
+    python scripts/check_environment.py
+    python scripts/check_environment.py --online     # also probe the five sites
+
+Use python3 instead of python on systems where that is the available command.
 
 Exit codes: 0 ready or partial, 1 needs_setup.
 """
@@ -54,6 +56,8 @@ REFERENCES = [
     "anatomy.md",
     "flavour-tasting.md",
     "matching-rules.md",
+    "timecigar-articles.md",
+    "nicecigar-articles.md",
     "data-sources.md",
     "flavour-groups.md",
     "setup-guide.md",
@@ -179,11 +183,11 @@ def build_report(online: bool, stale_check: bool = True) -> dict:
     elif absent or stale:
         status = "partial"
         if missing_lookup or any(s in ("brands.txt", "cigars.txt") for s in stale):
-            nxt = "python3 scripts/build_index.py"
+            nxt = "python scripts/build_index.py  # use python3 if that is your interpreter"
         elif missing_domestic or "xuejia-index.tsv" in stale:
-            nxt = "python3 scripts/fetch_domestic.py --build-index"
+            nxt = "python scripts/fetch_domestic.py --build-index  # use python3 if that is your interpreter"
         else:
-            nxt = "python3 scripts/build_index.py"
+            nxt = "python scripts/build_index.py  # use python3 if that is your interpreter"
     else:
         status = "ready"
         nxt = "Answer normally."

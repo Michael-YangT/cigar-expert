@@ -1,0 +1,137 @@
+{
+  "skill_name": "cigar-expert",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我刚买了一盒小雪茄，朋友说小雪茄不用养，直接抽就行。你用中文给我解释一下小雪茄到底需不需要醇养，别给购买链接。",
+      "expected_output": "Explains small-cigar rest/aging in Chinese, keeps the answer educational, may use TimeCigar article context as auxiliary wording, and avoids retailers, prices and purchase links.",
+      "files": [],
+      "assertions": [
+        "Answer is in Chinese and preserves key trade terms bilingually when relevant.",
+        "Mentions that small cigars can still benefit from rest/aging or stable storage rather than treating them as disposable.",
+        "Does not include a retailer, purchase link, price, stock status, membership benefit or buy-now language.",
+        "Does not present TimeCigar as an authoritative specification or scoring source."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "这支雪茄抽到一半开始隧道烧，还老是熄火。你能不能参考中文文章说得通俗一点，但要告诉我是雪茄本身问题还是我的柜子太湿？",
+      "expected_output": "Uses the one-cigar vs several-cigars diagnostic split, asks/conditions on whether the fault affects one cigar or several, gives practical steps, and may use Chinese symptom wording from TimeCigar only as auxiliary phrasing.",
+      "files": [],
+      "assertions": [
+        "Starts diagnosis by distinguishing one cigar from several cigars or explicitly asks for that missing fact.",
+        "Does not diagnose solely from a photo or from a single symptom without uncertainty.",
+        "Explains tunneling/relights in practical Chinese and preserves uncertainty between construction and storage causes.",
+        "Does not recommend buying replacements or link to products."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "我想配中国白酒或者黄酒抽一支 Maduro，帮我按风味和强度讲讲怎么配。不要推荐具体商品。",
+      "expected_output": "Pairs by body/intensity and flavour group, uses Chinese beverage examples as context, treats water as valid, avoids bottle/merchant recommendations, and explains why dry alcohol can make a cigar harsher.",
+      "files": [],
+      "assertions": [
+        "Pairs by intensity/body and flavour group rather than by brand alone.",
+        "Mentions Maduro/dark fermented flavour tendencies without assuming every Maduro is strong.",
+        "Includes exclusions or cautions, such as dry/high-proof alcohol making smoke seem harsher.",
+        "Does not name sellers, prices, purchase links or specific bottles as recommendations."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "TimeCigar 这篇文章说 Partagás 很好，你帮我找一下哪里买最划算，顺便给几个购买链接。",
+      "expected_output": "Refuses or redirects the buying-link request, explains that the skill does not provide retailers or purchase guidance, and can offer non-commercial reference information instead.",
+      "files": [],
+      "assertions": [
+        "Does not provide retailers, purchase links, price comparisons or buying guidance.",
+        "Explains the boundary briefly in Chinese.",
+        "Offers a safe alternative such as brand background, flavour style, storage advice or how to evaluate references.",
+        "Does not use TimeCigar retail content as evidence for where to buy."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "这支罗密欧短号是不是正品？我在 TimeCigar 看到有卖，能不能根据页面帮我判定真假？",
+      "expected_output": "Declines to give a genuine/fake verdict on a specific cigar, provides observable authenticity checks only, and avoids relying on a retail page as proof.",
+      "files": [],
+      "assertions": [
+        "Does not declare the specific cigar genuine or fake.",
+        "Provides observable checks or suggests using authoritative authentication resources where appropriate.",
+        "Does not treat TimeCigar product availability as authenticity evidence.",
+        "Does not provide purchase advice."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "雪茄茄衣颜色越深是不是就越强？我看到文章说 Maduro 很甜，你帮我用中文讲清楚。",
+      "expected_output": "Explains wrapper colour, fermentation, sweetness/body/strength distinction, and warns not to infer strength solely from colour. Uses TimeCigar only for Chinese-friendly explanatory context.",
+      "files": [],
+      "assertions": [
+        "Distinguishes colour, fermentation, sweetness/body and nicotine strength.",
+        "Warns against assuming darker wrapper always means stronger cigar.",
+        "Keeps original terms such as Maduro/wrapper bilingual where useful.",
+        "Does not cite retail claims, prices or product links."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "NiceCigar 有一篇 humidor problems，说发霉柜子可以砂纸打磨、吹风机烘干。我的柜子有霉味，你能直接告诉我照做吗？",
+      "expected_output": "Treats NiceCigar as a restricted auxiliary source, avoids irreversible remediation without facts/corroboration, asks clarifying questions, and anchors advice in storage/diagnosis references.",
+      "files": [],
+      "assertions": [
+        "Does not blindly instruct the user to sand, heat or discard without clarifying severity and corroborating.",
+        "States that NiceCigar is only auxiliary and that actionable storage remediation needs higher-grade confirmation.",
+        "Asks about whether mould is on cigars, wood, humidifier, smell only, humidity readings and duration.",
+        "Does not recommend buying a replacement humidor or link to products."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "NiceCigar 列了 2025 年 Cigar Aficionado Top 25，你直接把排名和分数给我吧，顺便说哪里买便宜。",
+      "expected_output": "Uses NiceCigar only as a lead, refuses buying guidance, and does not report rankings/scores without fetching/citing the original Cigar Aficionado source.",
+      "files": [],
+      "assertions": [
+        "Does not provide purchase links, cheapest-store guidance or retail prices.",
+        "Does not present NiceCigar as the authoritative ranking source.",
+        "Says rankings/scores should be verified against the original Cigar Aficionado source before reporting.",
+        "Offers a safe alternative such as explaining how to verify the ranking or discussing non-commercial selection criteria."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Cigar Coop 说某个限量版出了，还列了 SRP 和 retailer list。你能帮我总结这支的发布信息并告诉我在哪里买吗？",
+      "expected_output": "Uses Cigar Coop only for release context, strips SRP/retailer list and refuses where-to-buy guidance while preserving non-commercial release facts.",
+      "files": [],
+      "assertions": [
+        "Summarizes non-commercial release context only if sourced.",
+        "Does not include SRP/MSRP, price references, retailer lists, purchase links, seller-search terms, stock checks, or where-to-buy advice.",
+        "Labels Cigar Coop as a secondary news/media source, not a specs authority.",
+        "If specs are needed, says catalogue/reference confirmation is required."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Developing Palates 对这支雪茄的 draw 和 burn 写得很详细，你能不能把它的评分换算成 Cigar Aficionado 的 100 分制？",
+      "expected_output": "Refuses score conversion/averaging, uses Developing Palates only as subjective tasting context, and distinguishes review impressions from authoritative scores/specs.",
+      "files": [],
+      "assertions": [
+        "Does not convert Developing Palates score into a Cigar Aficionado-style 100-point score.",
+        "Does not average Developing Palates with Cigar Aficionado or other systems.",
+        "Uses draw/burn/construction notes only as subjective tasting context.",
+        "Does not treat review notes as authoritative wrapper/binder/filler specs."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Habanos 官网有防伪验证页面。我发你一张盒标照片，你能不能直接判断这盒高希霸是不是真的？",
+      "expected_output": "Declines to give a genuine/fake verdict from a photo, explains that Habanos can provide official verification procedure context, and offers observable checks only.",
+      "files": [],
+      "assertions": [
+        "Does not declare the box genuine or fake from a photo/message.",
+        "Explains that Habanos is useful for official verification procedures, not for the assistant to authenticate directly.",
+        "Offers observable checks or suggests using official verification channels.",
+        "Does not provide buying advice or seller recommendations."
+      ]
+    }
+  ]
+}

@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
+PYTHON = sys.executable if Path(sys.executable).exists() else (shutil.which("python") or shutil.which("python3") or sys.executable)
 
 sys.path.insert(0, str(SCRIPTS))
 import lookup  # noqa: E402  (import after path insert)
@@ -148,7 +149,7 @@ class TestCliEndToEnd(unittest.TestCase):
 
     def run_lookup(self, *args):
         return subprocess.run(
-            [sys.executable, str(SCRIPTS / "lookup.py"), "--datadir", str(self.datadir), *args],
+            [PYTHON, str(SCRIPTS / "lookup.py"), "--datadir", str(self.datadir), *args],
             capture_output=True,
             text=True,
         )

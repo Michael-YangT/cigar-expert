@@ -42,13 +42,13 @@ git clone <your-repo-url> cigar-expert
 cp -r cigar-expert ~/.workbuddy/skills/
 ```
 
-Then build the catalogue index (takes seconds):
+Then build the catalogue index (takes seconds). Use `python3` instead of `python` if that is the command on your system:
 
 ```bash
 cd ~/.workbuddy/skills/cigar-expert
-python3 scripts/check_environment.py               # 期望 partial，属正常
-python3 scripts/build_index.py       # Cigar Century 型号库，约 7 秒
-python3 scripts/fetch_domestic.py --build-index   # 雪茄 123 中文库，约 80 秒
+python scripts/check_environment.py               # 期望 partial，属正常
+python scripts/build_index.py       # Cigar Century 型号库，约 7 秒
+python scripts/fetch_domestic.py --build-index   # 雪茄 123 中文库，约 80 秒
 ```
 
 只装不建索引也能用：养护、术语、气味组三块走 `references/` 离线缓存，`check_environment.py` 会报 `partial` 并点出缺哪一份。**`partial` 不是错误**，但索引缺失时不许把查不到说成「这支不存在」。
@@ -62,22 +62,22 @@ they go stale.
 
 ```bash
 # 查型号（非国产）
-python3 scripts/lookup.py --brand "奥利瓦 Oliva" --model "Serie V Melanio Robusto"
+python scripts/lookup.py --brand "奥利瓦 Oliva" --model "Serie V Melanio Robusto"
 
 # 抓已知型号的完整参数
-python3 scripts/lookup.py --url "https://www.cigarcentury.com/en/cigars/oliva-serie-v-melanio-robusto"
+python scripts/lookup.py --url "https://www.cigarcentury.com/en/cigars/oliva-serie-v-melanio-robusto"
 
 # 查国产茄 —— Cigar Century 完全没有国产型号，必须走这里
-python3 scripts/fetch_domestic.py --find 长城
-python3 scripts/fetch_domestic.py --detail https://www.xuejia123.com/baike1/guochan/changcheng/132/91932.html
+python scripts/fetch_domestic.py --find 长城
+python scripts/fetch_domestic.py --detail https://www.xuejia123.com/baike1/guochan/changcheng/132/91932.html
 
 # 查权威百分制评分（价格只转述站点原值，不推算区间）
-python3 scripts/fetch_rating.py --find "Tatuaje Cabinet Tainos"     # 先拿到检索式
-python3 scripts/fetch_rating.py --url https://www.cigaraficionado.com/ratings/27174/name/tatuaje-cabinet-tainos-double-corona
+python scripts/fetch_rating.py --find "Tatuaje Cabinet Tainos"     # 先拿到检索式
+python scripts/fetch_rating.py --url https://www.cigaraficionado.com/ratings/27174/name/tatuaje-cabinet-tainos-double-corona
 
 # 检查环境
-python3 scripts/check_environment.py
-python3 scripts/lookup.py --check
+python scripts/check_environment.py
+python scripts/lookup.py --check
 ```
 
 `--find` 只打印检索式与下一步命令，本身不发请求，输出里的 `status: needs_web_search` 就是提醒别把它当结果。`--url` 只接受单条评分页，索引页会被直接拒掉——否则解析出一片空字段，看起来像「这支没有评分」。
@@ -207,7 +207,11 @@ cigar-skill/
 │   ├── defect-diagnosis.md           燃烧与结构故障：斜烧、隧道、堵塞
 │   ├── drink-pairing.md              酒食搭配：按强度与风味组
 │   ├── selection-guide.md            选茄：状态检查、按时长选尺寸、强度上限与反推荐
+│   ├── timecigar-articles.md         TimeCigar 中文文章：受限辅助来源与禁用清单
+│   ├── nicecigar-articles.md         NiceCigar 英文文章：受限辅助来源与禁用清单
 │   └── personal-ledger.example.md     个人层模板
+├── evals/
+│   └── evals.json                     Skill-level 行为测试提示与断言
 └── .gitignore
 ```
 

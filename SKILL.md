@@ -1,6 +1,6 @@
 ---
 name: cigar-expert
-description: Use when the user asks about a premium cigar — looking up a cigar's vitola, ring gauge, strength, wrapper/binder/filler, country or flavour profile; identifying an unknown or partially labelled cigar against a brand catalogue; citing a published 100-point score; explaining storage science such as humidity, plume versus mould, beetle risk, calibration or aging windows; assigning cigars to cross-flavour storage groups; diagnosing a burn, draw or wrapper fault such as canoeing, tunneling, a plug, repeated relights or a cracked wrapper; pairing a drink or food; or deciding which cigar to smoke now given the time available and the strength ceiling. Answers in Chinese with the original English name alongside. A second, optional layer reads the user's own ledger if one is configured. Sources are reference sites only, never retailers or purchasing guidance. Common Chinese triggers include 雪茄、环径、强度、茄衣、怎么养、长白毛、串味、斜烧、抽不动、搭配、抽哪支.
+description: Use this skill whenever the user mentions cigars / 雪茄 or asks anything about a premium cigar: identify an unknown or partially labelled cigar; look up vitola, size, ring gauge, strength, wrapper/binder/filler, origin, flavour notes or published 100-point scores; explain storage, humidity, plume vs mould, beetle risk, calibration, aging or cross-flavour storage; diagnose canoeing, tunneling, plugs, relights, cracks or draw/burn faults; pair cigars with drinks/food; or choose what to smoke now given time, condition and strength ceiling. Answer in Chinese while preserving original English product names. If a personal ledger is configured, consult it before the catalogue. Use reference sources only; do not give retailers, purchase links, buying guidance, or authentication verdicts. Common Chinese triggers include 雪茄、这支茄、环径、强度、茄衣、养护、长白毛、发霉、串味、斜烧、抽不动、搭配、配酒、抽哪支、选哪支.
 metadata:
   version: "1.4.1"
   last_updated: "2026-11-03"
@@ -26,9 +26,15 @@ Do not replace them with a simpler search.
 
 ## Before the first answer
 
-```
+From the skill directory, run the environment check with the available Python executable:
+
+```bash
+python scripts/check_environment.py
+# or, on Unix-like systems where python3 is the command:
 python3 scripts/check_environment.py
 ```
+
+Use the same interpreter form for all commands in this skill. The examples below show `python3` because most skill runtimes are Unix-like; on Windows, `python` is often the working command.
 
 It reports one of three states and exits non-zero only when nothing can run:
 
@@ -190,7 +196,9 @@ paraphrase those rather than inventing phrasing.
 `references/capitol-index.md` lists **all 329 terms** the dictionary publishes,
 with a one-line gloss and the slug for each. **Search it before answering** —
 relevant terms are scattered across categories, so guessing which file holds an
-answer is unreliable:
+answer is unreliable. In Claude Code, use the built-in content-search tool on
+`references/capitol-index.md` rather than reading the whole file. From a normal
+terminal, an equivalent command is:
 
 ```bash
 grep -n -i 'plume\|mold\|beetle' references/capitol-index.md
@@ -304,6 +312,14 @@ produces suggestions.
 Never quote totals, row counts or holdings from the skill itself. Read them from
 the configured ledger, which is always more current.
 
+## Answer workflow
+
+1. Classify the user's request first: lookup / storage / diagnosis / pairing / selection / ledger.
+2. Run the smallest relevant tool or read the narrowest reference file. Do not read every reference file just because the skill triggered.
+3. If the request depends on a catalogue or score, check the environment/index state before interpreting a miss.
+4. Preserve uncertainty: `review`, missing index, blocked source, absent score and source conflict all belong in the final answer.
+5. Finish with receipts when the answer contains factual cigar data: source, grade/confidence, retrieval or cache status, and limitations.
+
 ## Source priority
 
 | Purpose | Use first | Fall back to |
@@ -312,17 +328,52 @@ the configured ledger, which is always more current.
 | Chinese domestic brands (长城, 黄鹤楼, 王冠, 泰山) | **雪茄 123** | nothing else covers them |
 | Terminology, terroir, storage science, city and factory history | Cigar Capitol via cached references | live fetch of one dictionary slug |
 | Authoritative 100-point scoring and tasting notes | Cigar Aficionado via `fetch_rating.py` | 雪茄 123 tasting blocks |
+| Subjective tasting progression / construction impressions | Cigar Aficionado tasting note first | Developing Palates as restricted tasting-note context only |
 | Identifying a partially labelled cigar | cross-check length and ring gauge across both indexes | — |
-| New releases, limited and regional editions | halfwheel via the built-in fetch tool | Cigar Aficionado news |
+| New releases, limited and regional editions | halfwheel via the built-in fetch tool | Cigar Coop / Cigar Journal, then Cigar Aficionado news |
+| Cuban official brand/release context | Habanos S.A. official pages | halfwheel / Cigar Journal / Cigar Coop |
+| Chinese explanatory/lifestyle context | Existing cached references first | TimeCigar articles as restricted auxiliary wording/context only |
+| English article-topic leads and auxiliary phrasing | Existing cached references first | NiceCigar articles as restricted auxiliary context only |
 
 Three of these need a web search to locate a URL: Cigar Aficionado rating pages
 cannot be enumerated from here, and neither their robots rules nor common sense
 permit scraping one into existence.
 
+**TimeCigar and NiceCigar are restricted.** Their article archives can help with
+wording, beginner-friendly explanations, lifestyle context and article-topic leads
+such as 小雪茄醇养, 季节养护, 点燃礼仪, 中国酒搭配, humidor problems, wrapper colour,
+binder function or cigar strength. Read `references/timecigar-articles.md` and
+`references/nicecigar-articles.md` for the reviewed article themes and safe-use
+checklists. Both are e-commerce sites: strip out prices, discounts, stock,
+membership benefits, purchase calls, product categories and shopping links. Never
+use them for authoritative specs, ratings, release confirmation, storage hazard
+thresholds, irreversible remediation or buying advice.
+
+**Cigar Coop and Cigar Journal are secondary news/media sources.** Use them to
+confirm releases, industry news and official-context leads when halfwheel is
+blocked or when a second source is useful. Treat SRP/MSRP, retailer lists, store
+exclusives, webshop/subscription framing and awards-as-shopping language as
+commercial contamination: omit them from the answer even when the article prints
+them. If the user asks where to buy, do not provide search terms, retailer names,
+retailer-list summaries, price references, stock checks or "how to find a seller"
+steps; offer only non-commercial alternatives such as release background,
+blend/spec fields already reported by reference sources, storage or selection
+criteria. Do not average their awards or ratings with Cigar Aficionado scores.
+
+**Habanos is official but narrow.** Use it for Cuban official brand/release,
+vitolario, special-production and authenticity-procedure context. It can explain
+how official verification works; it does not let this skill declare a specific
+cigar genuine or fake from a message or photo.
+
+**Developing Palates is restricted tasting context.** Use it only for subjective
+flavour progression, draw/burn/construction impressions and its own score system.
+Do not use it as specs authority, do not convert its score to a 100-point score,
+and do not average it with Cigar Aficionado.
+
 **Cigar Directory is not a source.** Its top-ten ranking is all tied at 5.0 with
 no separation, and it lists a 178 mm cigar as 178 inches. Its data would
 contaminate a ledger. See `references/data-sources.md` for the full assessment
-of all seven sites.
+of all candidate sites.
 
 ## Source grades, conflicts and receipts
 
@@ -401,7 +452,9 @@ Smoking harms health. This is reference material for adults.
 | `references/defect-diagnosis.md` | Any burn or draw fault — one cigar or several, and what to do |
 | `references/drink-pairing.md` | What to drink with a cigar, by intensity and flavour group |
 | `references/selection-guide.md` | Deciding which cigar to smoke now — state check, sizing by time, strength ceiling |
-| `references/data-sources.md` | Grading a figure, resolving two sources that disagree, checking a cite, or deciding whether a number is trustworthy at all |
+| `references/timecigar-articles.md` | Chinese-friendly wording/lifestyle context from TimeCigar article themes, with commercial contamination checklist |
+| `references/nicecigar-articles.md` | English article-topic leads from NiceCigar, with commercial contamination checklist and higher-source guardrails |
+| `references/data-sources.md` | Grading a figure, resolving two sources that disagree, checking a cite, deciding whether a number is trustworthy, or deciding whether TimeCigar/NiceCigar may be used only as restricted auxiliary context |
 
 Two notes on cost. `capitol-index.md` holds all 329 terms with glosses and is
 too large to read whole — grep it, then open only the category file a term

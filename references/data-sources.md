@@ -150,7 +150,74 @@ returns `status: blocked` with these patterns attached. Treat that output as the
 answer, not as something to retry past. Cached pages are not shipped, since
 news ceases to be news.
 
+### Habanos S.A. — habanos.com
+
+Official source for Cuban Habanos brand context, vitolario, special productions,
+world launches, events and authenticity-check instructions. The homepage and
+Spanish vitolario/authenticity pages were fetchable during the 2026-12-20 survey;
+the English brand page connection closed unexpectedly, so Spanish URLs may be the
+more reliable route.
+
+Use it for official Cuban context when available:
+
+- brand/release background for Cuban Habanos lines
+- vitolario and official terminology
+- special productions, festivals and world-launch context
+- official authentication-check procedure descriptions
+
+Do **not** use Habanos to give a genuine/fake verdict on a specific cigar. It can
+tell the user where and how official verification works; it does not let this
+skill authenticate a cigar from a message or photo. Do not use its "where to buy"
+or retail concept pages for purchase guidance.
+
+### Cigar Coop — cigar-coop.com
+
+Industry news and release source with stable category pages and article bodies.
+The 2026-12-20 survey verified the news archive and sampled current release/news
+articles. It is useful as a secondary release-confirmation source, especially for
+boutique and U.S.-market brands, and as a lead when halfwheel is blocked or when
+a second industry source is needed.
+
+Use it for release/news context only: brand departures, limited editions,
+production counts, blend announcements, PCA/news boards and industry reports.
+SRP/MSRP, retailer lists, store exclusives, sponsor/advertising material and
+shopping implications are commercial contamination. Cigar Coop may publish them
+in otherwise useful articles; those fields stay out of this skill's answers. If
+the user asks where to buy, do not provide search terms, retailer names,
+retailer-list summaries, price references, stock checks or "how to find a seller"
+steps. Offer only non-commercial alternatives such as release background,
+reference-confirmed blend/spec fields, storage or selection criteria.
+
+### Cigar Journal — cigarjournal.com
+
+International cigar media covering news, releases, industry events, Cigar Trophy,
+Top 25 and ratings/awards. The homepage, news archive and sampled article pages
+were fetchable during the 2026-12-20 survey. It is useful for European/international
+industry context, interviews, releases and non-Cigar-Aficionado award/rating
+systems.
+
+Use it as a secondary industry-media source. Do not average Cigar Journal awards
+or ratings with Cigar Aficionado scores; cite the system by name. Strip webshop,
+subscription, advertising and Best Buy/purchase framing.
+
 ## Restricted
+
+### Developing Palates — developingpalates.com
+
+Structured review site for cigars, beer and spirits. The homepage, cigar-review
+archive, a sampled cigar review and the scoring-system page were fetchable during
+the 2026-12-20 survey. The useful part is tasting structure: first/second/final
+third, burn, draw, construction, strength, body and overall impressions.
+
+Use it only as a restricted tasting-note source:
+
+- Good for flavour progression and construction impressions when the user asks
+  for subjective tasting context and no higher-grade tasting note is available.
+- Its scoring system is its own system; do not convert it into a 100-point score
+  or average it with Cigar Aficionado.
+- Do not use review notes as authoritative specifications. Wrapper, binder,
+  filler, dimensions and country still require catalogue/reference sources.
+- Strip price, purchase and affiliate-style context if present.
 
 ### Cigar Sense — cigarsense.com
 
@@ -161,6 +228,64 @@ The approach is sound and the reasoning is published openly, but the useful part
 is gated. Only articles are public; taste mapping needs an account.
 
 Fine to draw on for tasting methodology. Not usable as a queryable data source.
+
+### TimeCigar articles — timecigar.com/sc/articles
+
+Chinese-language article archive on an e-commerce site. The three article-list
+pages available at review time (`/sc/articles`, `?page=2`, `?page=3`) were
+inspected, and several article pages were sampled directly. The archive contains
+useful Chinese explanatory material: wrapper / binder / filler introductions,
+wrapper colour and fermentation, small-cigar aging, seasonal storage, lighting
+etiquette, ash and burn-fault interpretation, Chinese-drink pairing, brand
+backgrounds and lifestyle pieces. See `timecigar-articles.md` for the reviewed
+article themes and contamination checklist.
+
+Use it only as a **restricted auxiliary source**:
+
+- Good for Chinese wording, beginner-friendly explanations, lifestyle pairing
+  context and prompts that ask for a readable narrative rather than a data sheet.
+- Useful article themes include 茄衣, 茄套, 茄芯, 发酵工艺, 小雪茄醇养, 夏季/冬季养护,
+  隧道烧/斜烧/熄火, 灰烬判断, Maduro, 厄瓜多尔遮荫茄衣, 点燃礼仪 and 中国酒搭配.
+- Do **not** use product pages, price, stock,会员 benefits, purchase buttons,
+  shopping links, rankings, merchant recommendations or retail claims.
+- Do **not** use it for authoritative specifications, ring gauge, vitola identity,
+  100-point scores, release confirmation or storage hazard thresholds when a
+  reference source above can answer.
+- If it conflicts with Cigar Capitol, Cigar Century, Cigar Aficionado, 雪茄 123 or
+  halfwheel, use the higher-grade source and mention the conflict only if it
+  affects the user's decision.
+
+Reason for restriction: the site identifies itself as a cigar shopping platform
+and every article page ships with navigation and commercial calls to action such
+as 新品登场, 补货, 商品, 价格, 会员 and 立即购买. The article text can help the skill
+sound natural in Chinese; the surrounding commerce must not enter answers.
+
+### NiceCigar articles — nicecigar.com/case/list
+
+English article archive on an online shop. The seven article-list pages available
+at review time (`?page=1` through `?page=7`) were inspected, and several article
+bodies were sampled directly: aroma mingling in humidors, packaging and storage,
+common humidor problems, mouldy humidor recovery, binder tobacco, strength and
+Mexican tobacco provenance. See `nicecigar-articles.md` for the reviewed article
+themes and contamination checklist.
+
+Use it only as a **restricted auxiliary source**:
+
+- Good for English article-topic leads and explanatory phrasing around humidor
+  problems, packaging/storage, wrappers, binder, strength, cutting etiquette,
+  aging and terroir.
+- Many ranking articles summarize Cigar Aficionado, halfwheel or Cigar Snob lists;
+  treat them only as hints to find the original source.
+- Do **not** use product pages, prices, discounts, sale banners, lowest-price
+  claims, shopping links, stock, merchant recommendations or product navigation.
+- Do **not** use it for authoritative specifications, 100-point scores, release
+  confirmation, storage hazard thresholds, discard decisions or restoration
+  procedures unless corroborated by a higher-grade source.
+
+Reason for restriction: the site identifies itself as `NiceCigar - Cigar Online
+Shop`, and its pages include product-category navigation and promotional banners.
+The article text can help identify a topic; the commercial frame must not enter
+answers.
 
 ## Rejected
 
