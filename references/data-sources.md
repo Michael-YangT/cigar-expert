@@ -129,26 +129,31 @@ it answers "does this cigar exist?" when every catalogue lookup comes back empty
 Use it for what is new. It is not a specification database and should not be used
 for one, and its retail prices are not relayed by this skill.
 
-**Every script request is blocked.** The site sits behind a Cloudflare managed
-challenge: `/`, `/feed/`, `/wp-json/`, `/sitemap_index.xml` and `/robots.txt` all
-return 403 to plain HTTP clients, with or without browser-grade headers. No amount
-of header tuning fixes this, and retrying only gets the address noticed.
+**Every plain HTTP/script request is blocked.** The site sits behind a Cloudflare
+managed challenge: `/`, `/feed/`, `/wp-json/`, `/sitemap_index.xml` and
+`/robots.txt` return 403 to plain HTTP clients, with or without browser-grade
+headers. No amount of header tuning fixes this, and retrying only gets the
+address noticed.
 
-The workable path is the built-in web-fetch tool, which reaches it fine, against
-these stable URLs:
+**A real browser can read it.** The 2026-12-20 browser survey opened the homepage
+and article pages through Edge/CDP and extracted current titles and article text.
+Useful stable URLs are:
 
-- `https://halfwheel.com/` — latest posts
+- `https://halfwheel.com/` — latest posts in a real browser
 - `https://halfwheel.com/date/YYYY/MM/DD/` — everything published that day
 - `https://halfwheel.com/<post-slug>/<post-id>/` — one article
 - `https://halfwheel.com/?s=<term>` — site search, browser only
 
-Browse the date archive rather than searching: posts all carry a stable `/date/`
-path, so an archive page answers "what appeared this week" in one request.
+Prefer article pages or the date archive over scripted search. Strip MSRP, store
+or shipping language, ads, retail sponsor links and purchase implications from
+answers. If only script/web-fetch access is available and it cannot reach the
+site, fall back to Cigar Coop / Cigar Journal and state that halfwheel was not
+reachable from the available tool.
 
-`fetch_news.py` encodes exactly this. It tries once, detects the challenge, and
-returns `status: blocked` with these patterns attached. Treat that output as the
-answer, not as something to retry past. Cached pages are not shipped, since
-news ceases to be news.
+`fetch_news.py` encodes the script side of this. It tries once, detects the
+challenge, and returns `status: blocked` with browser URL patterns attached. Treat
+that output as the answer, not as something to retry past. Cached pages are not
+shipped, since news ceases to be news.
 
 ### Habanos S.A. — habanos.com
 
@@ -386,9 +391,11 @@ score. Absence of a score carries no information.
 index of their IDs. When no URL is located, say it was not found rather than
 supplying one that looks right.
 
-**`status: blocked` from halfwheel is terminal.** The Cloudflare challenge blocks
-all script traffic. Do not retry, do not route through `/?s=`. Use the built-in
-fetch tool with the date-archive URLs listed above.
+**`status: blocked` from halfwheel is terminal for scripts.** The Cloudflare
+challenge blocks plain HTTP/script traffic. Do not retry, do not route through
+`/?s=` from a script. Use a real browser or browser automation for halfwheel; if
+that is unavailable, fall back to Cigar Coop / Cigar Journal and disclose that
+halfwheel was not reachable from the available tool.
 
 **雪茄 123 mixes SEO filler into the same directory** as its reference material.
 Titles of the form "XX 雪茄 2026 价格走势分析" or "抖音热销爆款榜单" are not

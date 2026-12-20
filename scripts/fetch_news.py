@@ -9,19 +9,19 @@ of X?" - the question every catalogue lookup fails on.
 clients cannot pass. Two consequences:
 
   1. When the challenge fires, this script reports `status: blocked` and prints
-     the URL patterns to use with the built-in web-fetch tool instead, which
-     runs outside this constraint. That is the normal path - do not treat it as
+     browser-friendly URL patterns. That is the normal path - do not treat it as
      an error, and do not "fix" it by hammering the site.
-  2. Never attempt the site search from a script. Use the date archive instead,
-     which is cheap and stable.
+  2. Never attempt the site search from a script. Use a real browser or browser
+     automation for halfwheel; if that is unavailable, fall back to Cigar Coop /
+     Cigar Journal and say halfwheel was not reachable from the available tool.
 
 When the site is reachable from wherever this happens to run, the same code
 extracts the listing into JSON.
 
 URL patterns worth knowing:
-    https://halfwheel.com/                       latest posts
-    https://halfwheel.com/date/2026/10/27/       everything published that day
-    https://halfwheel.com/<post-slug>/<post-id>/ one article
+    https://halfwheel.com/                       latest posts (browser)
+    https://halfwheel.com/date/2026/10/27/       everything published that day (browser)
+    https://halfwheel.com/<post-slug>/<post-id>/ one article (browser)
     https://halfwheel.com/?s=<term>              site search (browser only)
 
 Usage:
@@ -130,13 +130,14 @@ def main() -> int:
                     "reason": "Cloudflare managed challenge - no script can pass it, and retrying will not help.",
                     "do_not": ["Retry in a loop.", "Use /?s= from a script.", "Treat this as a failure to fix."],
                     "instead": {
-                        "tool": "Use the built-in web-fetch tool, which reaches the page fine.",
+                        "tool": "Use a real browser or browser automation; plain HTTP/script fetches are blocked.",
                         "urls": {
-                            "latest": f"{SITE}/",
-                            "archive_by_day": f"{SITE}/date/2026/10/27/",
+                            "latest_in_browser": f"{SITE}/",
+                            "archive_by_day_in_browser": f"{SITE}/date/2026/10/27/",
+                            "article_in_browser": f"{SITE}/<post-slug>/<post-id>/",
                             "search_in_browser": f"{SITE}/?s=<brand+model>",
                         },
-                        "guidance": "Browse the archive by day rather than searching; halfwheel posts carry a stable /date/ path.",
+                        "guidance": "Browse the homepage, article URL or date archive in a real browser. If browser access is unavailable, fall back to Cigar Coop / Cigar Journal and disclose that halfwheel was not reachable from the available tool. Strip MSRP, store/shipping language, ads, retail sponsor links and purchase implications.",
                     },
                 },
                 ensure_ascii=False,

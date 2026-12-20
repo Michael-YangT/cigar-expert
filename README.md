@@ -1,6 +1,6 @@
 # Cigar Expert · 雪茄顾问
 
-一个面向 WorkBuddy / Claude 的雪茄参考 Skill。查型号参数、解养护问题、按气味组分盒，中文作答并保留英文原名。
+一个面向 Claude / Claude Code / WorkBuddy 的雪茄参考 Skill。查型号参数、解养护问题、按气味组分盒，中文作答并保留英文原名。
 
 Two layers:
 
@@ -38,14 +38,16 @@ The folder name must match the skill name `cigar-expert`, because that is how
 the frontmatter resolves:
 
 ```bash
-git clone <your-repo-url> cigar-expert
-cp -r cigar-expert ~/.workbuddy/skills/
+git clone https://github.com/Michael-YangT/cigar-expert cigar-expert
+# Claude Code / Claude Desktop 常见安装位置：
+cp -r cigar-expert ~/.claude/skills/
+# 如果你的 WorkBuddy/Merlin 环境使用独立 skill 目录，则复制到对应 skills/ 目录。
 ```
 
 Then build the catalogue index (takes seconds). Use `python3` instead of `python` if that is the command on your system:
 
 ```bash
-cd ~/.workbuddy/skills/cigar-expert
+cd ~/.claude/skills/cigar-expert
 python scripts/check_environment.py               # 期望 partial，属正常
 python scripts/build_index.py       # Cigar Century 型号库，约 7 秒
 python scripts/fetch_domestic.py --build-index   # 雪茄 123 中文库，约 80 秒
@@ -82,10 +84,12 @@ python scripts/lookup.py --check
 
 `--find` 只打印检索式与下一步命令，本身不发请求，输出里的 `status: needs_web_search` 就是提醒别把它当结果。`--url` 只接受单条评分页，索引页会被直接拒掉——否则解析出一片空字段，看起来像「这支没有评分」。
 
-New releases come from halfwheel, which blocks scripts behind a Cloudflare
-challenge. `fetch_news.py` detects that and prints the date-archive URLs to use
-with a normal web-fetch tool instead — treat its `blocked` output as the answer,
-not as a bug to retry past.
+New releases come from halfwheel, which blocks plain HTTP scripts behind a
+Cloudflare challenge. `fetch_news.py` detects that and prints browser-friendly
+URLs instead. Treat its `blocked` output as the answer, not as a bug to retry
+past. A real browser can read the homepage, date archives and article pages;
+when browser access is unavailable, use Cigar Coop / Cigar Journal as fallback
+news sources and say halfwheel was not reachable from the available tools.
 
 Optional personal layer:
 
@@ -124,8 +128,7 @@ worse than no answer.
 
 ## 数据源
 
-Seven sites were fetched and inspected before any was adopted. Verdicts are what
-the fetches showed, not reputation.
+Candidate sites are graded by what real fetches showed, not reputation. The rule is conservative: a source can be useful for one purpose and forbidden for another.
 
 | Site | Verdict | What it is for |
 |---|---|---|
@@ -133,11 +136,17 @@ the fetches showed, not reputation.
 | [雪茄 123](https://www.xuejia123.com) | Primary，国产唯一 | 1,767 中文条目；国产茄唯一去处（须过滤 SEO 稿） |
 | [Cigar Capitol](https://cigarcapitol.com) | Primary | 329 术语 · 33 产区 · 每条标注置信度 |
 | [Cigar Aficionado](https://www.cigaraficionado.com) | Secondary | 权威 100 分制评分与品鉴笔记；单页取用，禁止爬取与脚本搜索 |
-| [halfwheel](https://halfwheel.com) | Secondary | 行业新品动态；脚本被 Cloudflare 拦截，需走网页抓取工具 |
+| [halfwheel](https://halfwheel.com) | Secondary | 行业新品动态；脚本被 Cloudflare 拦截，但真实浏览器可读；剥离 MSRP/广告/购买语境 |
+| [Habanos S.A.](https://www.habanos.com) | Official, narrow | 古巴官方品牌 / vitolario / 发布 / 防伪流程说明；不出具真伪结论 |
+| [Cigar Coop](https://cigar-coop.com) | Secondary news | 新品、限量版、行业动态；剥离 SRP、retailer list 和购买路径 |
+| [Cigar Journal](https://www.cigarjournal.com) | Secondary media | 国际行业新闻、奖项、榜单线索；评分体系不与 CA 混算 |
+| [Developing Palates](https://developingpalates.com) | Restricted tasting context | 主观品吸阶段、draw/burn/construction；不作规格权威，不换算 100 分 |
+| [TimeCigar](https://www.timecigar.com/sc/articles) | Restricted auxiliary | 中文文章语境、入门解释、生活化搭配；电商内容全部剥离 |
+| [NiceCigar](https://www.nicecigar.com/case/list) | Restricted auxiliary | 英文文章主题线索；电商/价格/购买信息全部剥离 |
 | [Cigar Sense](https://www.cigarsense.com) | Restricted | 方法论可参考；核心功能需账号 |
 | ~~Cigar Directory~~ | **Rejected** | 榜单前十并列 5.0 无区分度；178mm 写成 178 英寸 |
 
-Full assessment including reproduced defects: [`references/data-sources.md`](references/data-sources.md).
+Full assessment including reproduced defects and restricted-source rules: [`references/data-sources.md`](references/data-sources.md).
 
 `build_index.py` follows the sitemap declared in the site's `robots.txt`, which
 permits the ordinary content paths and disallows only `/es/ajax`, `/en/ajax` and
@@ -168,11 +177,12 @@ If you fork this, keep that boundary. Do not commit your own ledger path.
 
 这个 Skill 不做以下事情：
 
-- **不提供商家、链接或购买引导** — `price_reference` 只转述站点公布的数字，不推算区间、不换算币种、不指向任何卖家
-- **不爬取** — Cigar Aficionado 明确禁止脚本访问其搜索；halfwheel 有风控。按仓库规定的单页 / 网页工具方式取用
-- **不出具真伪结论** — 只给判据和可观察检查
-- **不写你的台账** — 只出建议草稿，由你决定
-- **不猜型号** — 匹配失败就说失败
+- **不提供商家、链接或购买引导** — 不给 retailer list、购买链接、比价、库存、搜索卖家步骤；Cigar Coop / Cigar Journal / TimeCigar / NiceCigar 里的 SRP、MSRP、折扣、购买按钮都视为商业污染并剥离。
+- **不把评分体系混算** — Cigar Aficionado 的 100 分制、Cigar Journal 奖项、Developing Palates 评分各自归属各自体系；不换算、不平均。
+- **不爬取** — Cigar Aficionado 明确禁止脚本访问其搜索；halfwheel 有风控。按仓库规定的单页 / 网页工具方式取用。
+- **不出具真伪结论** — Habanos 可用于官方防伪流程说明，但不根据照片或描述判断一盒雪茄真/假。
+- **不写你的台账** — 只出建议草稿，由你决定。
+- **不猜型号** — 匹配失败就说失败。
 
 Smoking harms health. Reference material for adults only.
 
@@ -181,7 +191,7 @@ Smoking harms health. Reference material for adults only.
 ## 目录结构
 
 ```
-cigar-skill/
+cigar-expert/
 ├── SKILL.md                              主入口
 ├── skill-dependencies.json               依赖与功能降级清单
 ├── scripts/
@@ -202,7 +212,7 @@ cigar-skill/
 │   ├── flavour-tasting.md             20 · 强度、口感、余味
 │   ├── setup-guide.md                 环境要求、五个站点、降级与恢复
 │   ├── matching-rules.md              匹配铁律与失败案例
-│   ├── data-sources.md                七站评估
+│   ├── data-sources.md                数据源分级、限制与拒绝清单
 │   ├── flavour-groups.md              气味组分盒
 │   ├── defect-diagnosis.md           燃烧与结构故障：斜烧、隧道、堵塞
 │   ├── drink-pairing.md              酒食搭配：按强度与风味组

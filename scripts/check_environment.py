@@ -17,7 +17,7 @@ working; only catalogue lookup needs the index. Reporting a missing index as
 
 Usage:
     python scripts/check_environment.py
-    python scripts/check_environment.py --online     # also probe the five sites
+    python scripts/check_environment.py --online     # also probe the core reference sites
 
 Use python3 instead of python on systems where that is the available command.
 

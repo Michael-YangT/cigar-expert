@@ -2,8 +2,8 @@
 name: cigar-expert
 description: Use this skill whenever the user mentions cigars / 雪茄 or asks anything about a premium cigar: identify an unknown or partially labelled cigar; look up vitola, size, ring gauge, strength, wrapper/binder/filler, origin, flavour notes or published 100-point scores; explain storage, humidity, plume vs mould, beetle risk, calibration, aging or cross-flavour storage; diagnose canoeing, tunneling, plugs, relights, cracks or draw/burn faults; pair cigars with drinks/food; or choose what to smoke now given time, condition and strength ceiling. Answer in Chinese while preserving original English product names. If a personal ledger is configured, consult it before the catalogue. Use reference sources only; do not give retailers, purchase links, buying guidance, or authentication verdicts. Common Chinese triggers include 雪茄、这支茄、环径、强度、茄衣、养护、长白毛、发霉、串味、斜烧、抽不动、搭配、配酒、抽哪支、选哪支.
 metadata:
-  version: "1.4.1"
-  last_updated: "2026-11-03"
+  version: "1.5.0"
+  last_updated: "2026-12-20"
   display_name: 雪茄顾问
   display_name_en: Cigar Expert
   agent_created: true
@@ -82,7 +82,7 @@ Use this table to decide whether the skill applies, and what shape the answer ta
 | Burn/draw/wrapper fault (canoeing, tunneling, plug, relights, crack) | `scripts/diagnose.py` — `defect-diagnosis.md`: one cigar vs several first | Diagnosis steps; no photo diagnosis |
 | Drink or food pairing | `scripts/pair.py` — intensity × flavour-group matrix from `drink-pairing.md` | Pairing + exclusions; water is a valid answer |
 | Which cigar to smoke now (time ceiling, strength ceiling) | `scripts/choose.py` — state → time → strength → flavour; ledger first if configured | Shortlist + anti-recommendations |
-| New releases / limited editions | halfwheel date archive via built-in fetch | Date-archive URLs; never claim "nothing new" from a blocked script |
+| New releases / limited editions | halfwheel via a real browser or browser automation | Browser URLs; never claim "nothing new" from a blocked script |
 
 Chinese trigger words include: 雪茄、这支茄、环径、强度、茄衣、怎么养、长白毛、串味、斜烧、抽不动、怎么搭配、配什么酒、抽哪支、选哪支.
 
@@ -180,12 +180,13 @@ python3 scripts/fetch_news.py --date 2026/10/27
 ```
 
 Expect `status: blocked` — halfwheel sits behind a Cloudflare managed challenge
-that no script can pass. That is not an error and **must not** be fixed by
-retrying. Use the built-in web-fetch tool instead, and browse the stable date
-archive rather than the site search:
+that plain HTTP scripts cannot pass. That is not an error and **must not** be
+fixed by retrying. Use a real browser or browser automation instead, and browse
+the homepage, article URL or stable date archive rather than scripted search:
 
-- `https://halfwheel.com/` — latest
+- `https://halfwheel.com/` — latest posts in a real browser
 - `https://halfwheel.com/date/YYYY/MM/DD/` — everything published that day
+- `https://halfwheel.com/<post-slug>/<post-id>/` — one article
 
 ### Answering storage and leaf questions
 
@@ -330,7 +331,7 @@ the configured ledger, which is always more current.
 | Authoritative 100-point scoring and tasting notes | Cigar Aficionado via `fetch_rating.py` | 雪茄 123 tasting blocks |
 | Subjective tasting progression / construction impressions | Cigar Aficionado tasting note first | Developing Palates as restricted tasting-note context only |
 | Identifying a partially labelled cigar | cross-check length and ring gauge across both indexes | — |
-| New releases, limited and regional editions | halfwheel via the built-in fetch tool | Cigar Coop / Cigar Journal, then Cigar Aficionado news |
+| New releases, limited and regional editions | halfwheel via real browser / browser automation | Cigar Coop / Cigar Journal, then Cigar Aficionado news |
 | Cuban official brand/release context | Habanos S.A. official pages | halfwheel / Cigar Journal / Cigar Coop |
 | Chinese explanatory/lifestyle context | Existing cached references first | TimeCigar articles as restricted auxiliary wording/context only |
 | English article-topic leads and auxiliary phrasing | Existing cached references first | NiceCigar articles as restricted auxiliary context only |
@@ -348,6 +349,13 @@ checklists. Both are e-commerce sites: strip out prices, discounts, stock,
 membership benefits, purchase calls, product categories and shopping links. Never
 use them for authoritative specs, ratings, release confirmation, storage hazard
 thresholds, irreversible remediation or buying advice.
+
+**halfwheel is browser-accessible but script-blocked.** Use it for release/news
+confirmation when a real browser or browser automation is available. Strip MSRP,
+store/shipping language, ads, retail sponsor links and purchase implications.
+If only script/web-fetch access is available and it returns blocked/unavailable,
+fall back to Cigar Coop / Cigar Journal and say halfwheel could not be reached by
+that tool.
 
 **Cigar Coop and Cigar Journal are secondary news/media sources.** Use them to
 confirm releases, industry news and official-context leads when halfwheel is
@@ -401,14 +409,14 @@ Each catalogue answer should contain these four elements:
 |---|---|
 | Source | 来源：Cigar Century — https://www.cigarcentury.com/en/cigars/oliva-serie-v-melanio-robusto |
 | Grade / confidence | 等级：A / 置信度：high（or `review`, listing missing size or tokens） |
-| Retrieval time | 检索时间：2026-11-03；live fetch, or “cached, {N} days ago” |
+| Retrieval time | 检索时间：2026-12-20；live fetch, or “cached, {N} days ago” |
 | Limitations | 局限：reference sites only, not retail pricing, not purchasing advice; no authenticity verdict |
 
 Example:
 
 > 来源：Cigar Century（Arturo Fuente Hemingway Classic，Perfecto，Cameroon 茄衣，长 102 mm，环径 48）
 > 等级：A，置信度 high
-> 检索时间：2026-11-03，现场抓取
+> 检索时间：2026-12-20，现场抓取
 > 局限：只引参考站，不给商家与购买引导；不作真伪鉴定。
 
 Two traps are restated because guessing circumvents both: a Cigar Capitol URL

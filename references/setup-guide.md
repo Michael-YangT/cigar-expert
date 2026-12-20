@@ -40,7 +40,7 @@ code. Do not describe a cigar from memory to cover the gap.
 | Primary site | https://www.cigarcentury.com/ |
 | Machine-readable index | https://www.cigarcentury.com/sitemap.xml |
 
-Five hosts, all HTTPS, all read-only, all without credentials:
+Five core script-probed hosts, all HTTPS, all read-only, all without credentials. Additional restricted article/media sources are documented in `data-sources.md` but are not part of this environment check:
 
 | Site | Used by | Needs | If unreachable |
 |---|---|---|---|
@@ -48,13 +48,14 @@ Five hosts, all HTTPS, all read-only, all without credentials:
 | 雪茄 123 | `fetch_domestic.py` | nothing | Chinese domestic brands have no other source. Say so rather than guessing. |
 | Cigar Capitol | `fetch_capitol.py` | nothing | Irrelevant at answer time: all 329 entries are already cached in `references/`. |
 | Cigar Aficionado | `fetch_rating.py` | nothing, but one page per request | No other authoritative source. Say the rating could not be retrieved; never estimate one. |
-| halfwheel | `fetch_news.py` | a browser-capable fetcher | Expected. The script returns `status: blocked` by design and prints the date-archive URLs for the built-in web-fetch tool. Do not retry it. |
+| halfwheel | `fetch_news.py` | real browser / browser automation | Expected. The script returns `status: blocked` by design and prints browser-friendly URL patterns. Do not retry it; use a browser, or fall back to Cigar Coop / Cigar Journal. |
 
 Verify: `python3 scripts/check_environment.py --online` lists HTTP 200 for Cigar
 Century, and 200 or 403 for halfwheel.
 
-Security: only these five hosts are contacted. No credential exists to store,
-rotate or revoke; the skill never contacts a retailer and never sends a price.
+Security: only these five core hosts are contacted by the scripts. No credential
+exists to store, rotate or revoke. Restricted media/article sources are used only
+as read-only references when explicitly needed, and commercial fields are stripped.
 
 ## First run
 
@@ -78,7 +79,7 @@ flavour-group answers still work from `references/`; catalogue lookup does not.
 | Storage and terminology | never, once installed | — | — |
 | Flavour-group assignment | wrapper unknown or ambiguous | the full wrapper-to-group table | ask which wrapper, then map it |
 | Published score | no rating page found | tasting notes from 雪茄 123 | "no published rating found", not a guess |
-| New releases | always, from a script | the date archive via the web-fetch tool | that the site blocks scripts, and where to look instead |
+| New releases | always, from a script | halfwheel in a real browser, or Cigar Coop / Cigar Journal | that the site blocks scripts, and which browser/news fallback is being used |
 
 ## When a site changes layout
 
@@ -109,7 +110,7 @@ with confidence `high`.
 ```bash
 # 1. 环境自检（本地 + 网络）
 python3 scripts/check_environment.py               # 期望 ready 或 partial
-python3 scripts/check_environment.py --online      # 五站可达性：Cigar Century 200，halfwheel 200 或 403
+python3 scripts/check_environment.py --online      # 核心脚本源可达性：Cigar Century 200，halfwheel 200 或 403
 
 # 2. 索引完整性
 python3 scripts/lookup.py --check                  # 两个索引均报 ok
